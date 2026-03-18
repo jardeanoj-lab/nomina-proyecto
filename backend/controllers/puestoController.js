@@ -37,12 +37,12 @@ async function crearPuesto(req, res) {
         await connection.execute(
             `INSERT INTO NOMINA_ADMIN.PUESTOS 
             (id_puesto, nombre_puesto, id_departamento, descripcion, sueldo_base)
-            VALUES (:id, :nombre, :dep, :desc, :sueldo)`,
+            VALUES (:id, :nombre, :dep, :descripcion, :sueldo)`,
             {
                 id: id_puesto,
                 nombre: nombre_puesto,
                 dep: id_departamento,
-                desc: descripcion,
+                descripcion: descripcion,
                 sueldo: sueldo_base
             },
             { autoCommit: true }
